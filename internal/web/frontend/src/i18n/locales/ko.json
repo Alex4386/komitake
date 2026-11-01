@@ -67,7 +67,8 @@
     "daemonSettings": "데몬 설정",
     "accessPoint": "액세스 포인트",
     "apiDocs": "API 문서",
-    "stopPairing": "페어링 중지"
+    "stopPairing": "페어링 중지",
+    "wheel": "레이싱 휠"
   },
   "video": {
     "ariaWebSocket": "WebSocket을 통한 라이브 카메라",
@@ -196,7 +197,9 @@
     "triggerProportional": "트리거 (아날로그)",
     "triggerProportionalDescription": "좌스틱으로 조향(우스틱 선택 가능). RT로 가속, LT로 후진.",
     "buttonArcade": "버튼 (디지털)",
-    "buttonArcadeDescription": "좌스틱으로 조향(우스틱 선택 가능). A로 가속, B로 후진."
+    "buttonArcadeDescription": "좌스틱으로 조향(우스틱 선택 가능). A로 가속, B로 후진.",
+    "wheelInput": "레이싱 휠",
+    "wheelInputDescription": "휠로 조향, 가속 페달로 전진, 브레이크 페달로 후진. 입력 → 레이싱 휠에서 보정하세요."
   },
   "ap": {
     "title": "액세스 포인트",
@@ -281,6 +284,38 @@
     "throttleSensitivityButtonDescription": "A/B 버튼 길게 누르기 스로틀의 감도 곡선.",
     "curveHint": "값이 낮을수록 스틱 중심에서 빠르게 반응합니다. 값이 높을수록 작은 입력을 더 세밀하게 조절할 수 있습니다.",
     "responsePlot": "{{label}} 감도 곡선 ({{power}})"
+  },
+  "wheelInput": {
+    "title": "레이싱 휠",
+    "description": "레이싱 휠과 페달로 조종합니다. 각 조작부를 한 번 보정해 축과 범위를 등록하세요.",
+    "connected": "휠 연결됨",
+    "connectedDescription": "주행 모드가 켜져 있는 동안 휠 입력이 적용됩니다.",
+    "notConnected": "활성화된 휠 없음",
+    "notConnectedDescription": "휠을 연결하고 버튼을 누르거나 돌려 브라우저가 인식하게 한 뒤, 아래에서 선택하고 조향을 보정하세요.",
+    "enable": "레이싱 휠 사용",
+    "enableDescription": "선택한 장치를 휠로 읽습니다. 더 이상 게임패드로 사용되지 않습니다.",
+    "device": "장치",
+    "devicePlaceholder": "휠 선택",
+    "deviceDescription": "장치를 바꾸면 보정값이 초기화됩니다.",
+    "noDevices": "컨트롤러가 감지되지 않았습니다. 버튼을 누르거나 휠을 돌려 주세요.",
+    "steering": "조향",
+    "throttle": "가속 페달",
+    "brake": "브레이크 페달",
+    "calibrate": "보정",
+    "clear": "지우기",
+    "done": "완료",
+    "calibratedAxis": "축 {{axis}}",
+    "notCalibrated": "보정 안 됨",
+    "steeringInstructions": "최대 조향으로 쓸 각도까지 휠을 오른쪽으로 돌린 뒤 가운데로 되돌리고 완료를 누르세요.",
+    "throttleInstructions": "가속 페달을 끝까지 밟았다가 뗀 뒤 완료를 누르세요.",
+    "brakeInstructions": "브레이크 페달을 끝까지 밟았다가 뗀 뒤 완료를 누르세요.",
+    "calibrationFailed": "움직임이 감지되지 않았습니다. 조작부를 전체 범위로 움직여 다시 시도하세요.",
+    "preview": "실시간 출력",
+    "mapping": "가속 페달로 전진, 브레이크 페달로 후진. 페달은 뗀 상태가 한 번 감지될 때까지 비활성입니다.",
+    "steeringCurve": "조향 감도 곡선",
+    "steeringCurveDescription": "휠 회전에 대한 감도 곡선.",
+    "pedalCurve": "페달 감도 곡선",
+    "pedalCurveDescription": "가속·브레이크 페달 밟는 양에 대한 감도 곡선."
   },
   "errors": {
     "connectionError": "연결 오류",

@@ -209,7 +209,7 @@ function CurvePlot({ power, label }: { power: number; label: string }) {
   );
 }
 
-function CurveField({ id, label, description, value, onChange }: CurveFieldProps) {
+export function CurveField({ id, label, description, value, onChange }: CurveFieldProps) {
   return (
     <Field className="rounded-lg border p-3">
       <div className="flex items-center justify-between gap-4">

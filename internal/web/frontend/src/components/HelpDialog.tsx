@@ -66,10 +66,16 @@ export function HelpDialog({ open, onOpenChange }: HelpDialogProps) {
                 {t("help.triggerProportionalDescription")}
               </span>
             </div>
-            <div className="flex items-start justify-between gap-4 py-2.5">
+            <div className="flex items-start justify-between gap-4 border-b py-2.5">
               <span className="text-sm font-medium">{t("help.buttonArcade")}</span>
               <span className="max-w-64 text-right text-sm text-muted-foreground">
                 {t("help.buttonArcadeDescription")}
+              </span>
+            </div>
+            <div className="flex items-start justify-between gap-4 py-2.5">
+              <span className="text-sm font-medium">{t("help.wheelInput")}</span>
+              <span className="max-w-64 text-right text-sm text-muted-foreground">
+                {t("help.wheelInputDescription")}
               </span>
             </div>
           </div>

@@ -69,7 +69,8 @@
     "daemonSettings": "デーモン設定",
     "accessPoint": "アクセスポイント",
     "apiDocs": "API ドキュメント",
-    "stopPairing": "ペアリングを停止"
+    "stopPairing": "ペアリングを停止",
+    "wheel": "ハンドル"
   },
   "video": {
     "ariaWebSocket": "WebSocket 経由のライブカメラ",
@@ -198,7 +199,9 @@
     "triggerProportional": "トリガー（アナログ）",
     "triggerProportionalDescription": "左スティックでステアリング（右スティックも可）。RT でアクセル、LT で後退。",
     "buttonArcade": "ボタン（デジタル）",
-    "buttonArcadeDescription": "左スティックでステアリング（右スティックも可）。A でアクセル、B で後退。"
+    "buttonArcadeDescription": "左スティックでステアリング（右スティックも可）。A でアクセル、B で後退。",
+    "wheelInput": "ハンドルコントローラー",
+    "wheelInputDescription": "ハンドルで操舵、アクセルペダルで前進、ブレーキペダルで後退。入力 → ハンドルでキャリブレーションしてください。"
   },
   "ap": {
     "title": "アクセスポイント",
@@ -283,6 +286,38 @@
     "throttleSensitivityButtonDescription": "A/B ボタン長押しのアクセル感度カーブ。",
     "curveHint": "値が低いほどスティック中心付近で素早く反応します。値が高いほど小さな入力をより細かくコントロールできます。",
     "responsePlot": "{{label}} 感度カーブ（{{power}}）"
+  },
+  "wheelInput": {
+    "title": "ハンドルコントローラー",
+    "description": "レーシングホイールとペダルで操作します。各操作を一度キャリブレーションして、軸と範囲を登録してください。",
+    "connected": "ハンドル接続済み",
+    "connectedDescription": "走行モード中はハンドル入力が適用されます。",
+    "notConnected": "ハンドルが有効ではありません",
+    "notConnectedDescription": "ハンドルを接続し、ボタンを押すか回してブラウザに認識させてから、下で選択してステアリングをキャリブレーションしてください。",
+    "enable": "ハンドルを使用",
+    "enableDescription": "選択したデバイスをハンドルとして読み取ります。ゲームパッドとしては使用されなくなります。",
+    "device": "デバイス",
+    "devicePlaceholder": "ハンドルを選択",
+    "deviceDescription": "デバイスを変更するとキャリブレーションはリセットされます。",
+    "noDevices": "コントローラーが見つかりません。ボタンを押すかハンドルを回してください。",
+    "steering": "ステアリング",
+    "throttle": "アクセルペダル",
+    "brake": "ブレーキペダル",
+    "calibrate": "キャリブレーション",
+    "clear": "クリア",
+    "done": "完了",
+    "calibratedAxis": "軸 {{axis}}",
+    "notCalibrated": "未キャリブレーション",
+    "steeringInstructions": "フルロックにしたい角度までハンドルを右に回し、中央に戻してから「完了」を押してください。",
+    "throttleInstructions": "アクセルペダルを奥まで踏み込んで離し、「完了」を押してください。",
+    "brakeInstructions": "ブレーキペダルを奥まで踏み込んで離し、「完了」を押してください。",
+    "calibrationFailed": "動きが検出されませんでした。操作を全範囲で動かしてもう一度お試しください。",
+    "preview": "ライブ出力",
+    "mapping": "アクセルペダルで前進、ブレーキペダルで後退。ペダルは離した状態が一度検出されるまで無効です。",
+    "steeringCurve": "ステアリング感度カーブ",
+    "steeringCurveDescription": "ハンドル回転の感度カーブ。",
+    "pedalCurve": "ペダル感度カーブ",
+    "pedalCurveDescription": "アクセル・ブレーキペダルの踏み込み量の感度カーブ。"
   },
   "errors": {
     "connectionError": "接続エラー",

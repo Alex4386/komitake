@@ -3,6 +3,7 @@ import {
   BatteryFull,
   BatteryLow,
   BatteryMedium,
+  CarFront,
   CircleHelp,
   FileText,
   Gamepad2,
@@ -50,6 +51,7 @@ type Props = {
   onVideoModeChange: (mode: "websocket" | "webrtc") => void;
   onKeyboardControls: () => void;
   onGamepadControls: () => void;
+  onWheelControls: () => void;
   onTouchControls: () => void;
   touchEnabled: boolean;
   onTouchEnabledChange: (enabled: boolean) => void;
@@ -57,7 +59,7 @@ type Props = {
   onAp: () => void;
 };
 
-export function TopBar({ status, devices, telemetry, selectedId, onSelect, onPair, onStopPair, videoMode, onVideoModeChange, onKeyboardControls, onGamepadControls, onTouchControls, touchEnabled, onTouchEnabledChange, onHelp, onAp }: Props) {
+export function TopBar({ status, devices, telemetry, selectedId, onSelect, onPair, onStopPair, videoMode, onVideoModeChange, onKeyboardControls, onGamepadControls, onWheelControls, onTouchControls, touchEnabled, onTouchEnabledChange, onHelp, onAp }: Props) {
   const { t } = useTranslation();
   const location = useLocation();
   const selected = devices.find((device) => device.ident === selectedId) ?? null;
@@ -178,6 +180,7 @@ export function TopBar({ status, devices, telemetry, selectedId, onSelect, onPai
                   <DropdownMenuGroup>
                     <DropdownMenuItem onSelect={onKeyboardControls}><Keyboard /> {t("topBar.keyboard")}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={onGamepadControls}><Gamepad2 /> {t("topBar.gamepad")}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={onWheelControls}><CarFront /> {t("topBar.wheel")}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={onTouchControls}><Hand /> {t("topBar.touch")}</DropdownMenuItem>
                     <DropdownMenuCheckboxItem
                       checked={touchEnabled}

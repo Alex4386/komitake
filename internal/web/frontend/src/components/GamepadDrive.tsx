@@ -11,6 +11,9 @@ type GamepadDriveProps = {
   mode: GamepadControlMode;
   curves: GamepadCurveSettings;
   rightStickSteering: boolean;
+  // Gamepad.id claimed by WheelDrive; skipped so a wheel exposing the
+  // standard mapping is not read as a gamepad too.
+  ignoredGamepadId?: string | null;
   onChange: (steer: number, throttle: number) => void;
   onConnectionChange: (connected: boolean) => void;
 };
@@ -22,6 +25,7 @@ export function GamepadDrive({
   mode,
   curves,
   rightStickSteering,
+  ignoredGamepadId = null,
   onChange,
   onConnectionChange,
 }: GamepadDriveProps) {
@@ -31,12 +35,14 @@ export function GamepadDrive({
   const modeRef = useRef(mode);
   const curvesRef = useRef(curves);
   const rightStickSteeringRef = useRef(rightStickSteering);
+  const ignoredGamepadIdRef = useRef(ignoredGamepadId);
   onChangeRef.current = onChange;
   onConnectionChangeRef.current = onConnectionChange;
   enabledRef.current = enabled;
   modeRef.current = mode;
   curvesRef.current = curves;
   rightStickSteeringRef.current = rightStickSteering;
+  ignoredGamepadIdRef.current = ignoredGamepadId;
 
   useEffect(() => {
     let animationFrame = 0;
@@ -64,7 +70,11 @@ export function GamepadDrive({
     };
     const poll = () => {
       const gamepad = Array.from(navigator.getGamepads()).find(
-        (candidate): candidate is Gamepad => Boolean(candidate?.connected && candidate.mapping === "standard"),
+        (candidate): candidate is Gamepad => Boolean(
+          candidate?.connected
+          && candidate.mapping === "standard"
+          && candidate.id !== ignoredGamepadIdRef.current,
+        ),
       );
       publishConnection(Boolean(gamepad));
       if (lastMode !== modeRef.current) {

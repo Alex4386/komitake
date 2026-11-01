@@ -159,6 +159,7 @@ Run `komitake set --help` for the full list (`wireless-address`, `wireless-chann
 8. **Tune controls** (optional): **Settings menu → Controls → Gamepad**
    * **Trigger (Analog)** — like a racing sim: left stick steers, RT accelerates, LT reverses
    * **Button (Digital)** — like "the game": left stick steers, **A** accelerates, **B** reverses
+   * **Steering wheel?** Open **Settings menu → Controls → Steering wheel**, pick your wheel, turn on **Use steering wheel**, then **Calibrate** steering and each pedal once. Throttle pedal accelerates, brake pedal reverses.
 9. **Drive.** Live camera video appears on the left; telemetry and inputs are on the right.
 
 Keyboard works too: **W** / **S** or arrow keys to move, **Space** to center the sticks. Open **Settings menu → Help** for the full list.

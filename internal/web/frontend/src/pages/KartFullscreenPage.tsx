@@ -6,6 +6,7 @@ import { GamepadDrive } from "@/components/GamepadDrive";
 import { KeyboardDrive } from "@/components/KeyboardDrive";
 import { TouchDrive } from "@/components/TouchDrive";
 import { VideoFeed } from "@/components/VideoFeed";
+import { WheelDrive } from "@/components/WheelDrive";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Switch } from "@/components/ui/switch";
@@ -17,6 +18,7 @@ import { useWebRTCVideo } from "@/hooks/useWebRTCVideo";
 import { brandDocumentTitle } from "@/lib/brand";
 import { readStoredLimit, resolveKartSlug } from "@/lib/dashboard";
 import { readStoredGamepadSettings } from "@/lib/gamepad";
+import { isWheelConfigured, readStoredWheelSettings } from "@/lib/wheel";
 
 // KartFullscreenPage is a chrome-less, full-window driving view intended to be
 // opened in its own tab. It exists because iPhone Safari has no element
@@ -39,6 +41,7 @@ export function KartFullscreenPage() {
   const touchSteeringLimit = readStoredLimit("komitake-touch-steering-limit");
   const touchThrottleLimit = readStoredLimit("komitake-touch-throttle-limit");
   const gamepadSettings = readStoredGamepadSettings(localStorage.getItem("komitake-controller-settings"));
+  const wheelSettings = readStoredWheelSettings(localStorage.getItem("komitake-wheel-settings"));
 
   const webSocketVideo = useVideoDecoder(videoMode === "websocket" ? selectedId : null);
   const webRTCVideo = useWebRTCVideo(selectedId, videoMode === "webrtc");
@@ -125,6 +128,13 @@ export function KartFullscreenPage() {
           mode={gamepadSettings.mode}
           curves={gamepadSettings.profiles[gamepadSettings.mode]}
           rightStickSteering={gamepadSettings.rightStickSteering}
+          ignoredGamepadId={isWheelConfigured(wheelSettings) ? wheelSettings.deviceId : null}
+          onChange={onDrive}
+          onConnectionChange={() => {}}
+        />
+        <WheelDrive
+          enabled={driveEnabled}
+          settings={wheelSettings}
           onChange={onDrive}
           onConnectionChange={() => {}}
         />

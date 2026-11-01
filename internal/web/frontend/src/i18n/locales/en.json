@@ -67,7 +67,8 @@
     "daemonSettings": "Daemon Settings",
     "accessPoint": "Access point",
     "apiDocs": "API docs",
-    "stopPairing": "Stop pairing"
+    "stopPairing": "Stop pairing",
+    "wheel": "Steering wheel"
   },
   "video": {
     "ariaWebSocket": "Live kart camera via WebSocket",
@@ -196,7 +197,9 @@
     "triggerProportional": "Trigger (Analog)",
     "triggerProportionalDescription": "Left stick steers (right stick optional). RT to accelerate; LT to reverse.",
     "buttonArcade": "Button (Digital)",
-    "buttonArcadeDescription": "Left stick steers (right stick optional). A to accelerate; B to reverse."
+    "buttonArcadeDescription": "Left stick steers (right stick optional). A to accelerate; B to reverse.",
+    "wheelInput": "Steering wheel",
+    "wheelInputDescription": "Wheel steers; throttle pedal accelerates; brake pedal reverses. Calibrate under Input → Steering wheel."
   },
   "ap": {
     "title": "Access point",
@@ -281,6 +284,38 @@
     "throttleSensitivityButtonDescription": "Sensitivity curve for A/B button-hold throttle ramp.",
     "curveHint": "Lower values respond faster near center. Higher values give finer control at small inputs.",
     "responsePlot": "{{label}} sensitivity curve ({{power}})"
+  },
+  "wheelInput": {
+    "title": "Steering wheel",
+    "description": "Drive with a racing wheel and pedals. Calibrate each control once so Komitake knows its axis and range.",
+    "connected": "Wheel connected",
+    "connectedDescription": "Wheel input applies while drive mode is on.",
+    "notConnected": "No wheel active",
+    "notConnectedDescription": "Connect the wheel, press a button or turn it so the browser can detect it, then select it below and calibrate steering.",
+    "enable": "Use steering wheel",
+    "enableDescription": "Read the selected device as a wheel. It is no longer used as a gamepad.",
+    "device": "Device",
+    "devicePlaceholder": "Select a wheel",
+    "deviceDescription": "Changing the device clears its calibration.",
+    "noDevices": "No controllers detected. Press a button or turn the wheel.",
+    "steering": "Steering",
+    "throttle": "Throttle pedal",
+    "brake": "Brake pedal",
+    "calibrate": "Calibrate",
+    "clear": "Clear",
+    "done": "Done",
+    "calibratedAxis": "Axis {{axis}}",
+    "notCalibrated": "Not calibrated",
+    "steeringInstructions": "Turn the wheel right to the angle you want as full lock, return it to center, then press Done.",
+    "throttleInstructions": "Press the throttle pedal all the way down, release it, then press Done.",
+    "brakeInstructions": "Press the brake pedal all the way down, release it, then press Done.",
+    "calibrationFailed": "No movement detected. Try again and move the control through its full range.",
+    "preview": "Live output",
+    "mapping": "Throttle pedal accelerates; brake pedal reverses. Pedals stay inactive until they have been seen released.",
+    "steeringCurve": "Steering sensitivity curve",
+    "steeringCurveDescription": "Sensitivity curve for wheel rotation.",
+    "pedalCurve": "Pedal sensitivity curve",
+    "pedalCurveDescription": "Sensitivity curve for throttle and brake pedal travel."
   },
   "errors": {
     "connectionError": "Connection error",

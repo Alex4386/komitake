@@ -15,6 +15,8 @@ import { TopBar } from "@/components/TopBar";
 import { TouchDrive } from "@/components/TouchDrive";
 import { TouchControlsDialog } from "@/components/TouchControlsDialog";
 import { VideoFeed } from "@/components/VideoFeed";
+import { WheelControlsDialog } from "@/components/WheelControlsDialog";
+import { WheelDrive } from "@/components/WheelDrive";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,6 +43,7 @@ import {
   subscribeFullscreenChange,
 } from "@/lib/fullscreen";
 import { readStoredGamepadSettings, type GamepadControlMode, type GamepadCurveSettings } from "@/lib/gamepad";
+import { isWheelConfigured, readStoredWheelSettings, type WheelSettings } from "@/lib/wheel";
 import { toast } from "sonner";
 
 export function KartDashboardPage() {
@@ -56,6 +59,8 @@ export function KartDashboardPage() {
   const [keyboardControlsOpen, setKeyboardControlsOpen] = useState(false);
   const [gamepadControlsOpen, setGamepadControlsOpen] = useState(false);
   const [gamepadConnected, setGamepadConnected] = useState(false);
+  const [wheelControlsOpen, setWheelControlsOpen] = useState(false);
+  const [wheelConnected, setWheelConnected] = useState(false);
   const [touchControlsOpen, setTouchControlsOpen] = useState(false);
   const [touchEnabled, setTouchEnabled] = useState(() => localStorage.getItem("komitake-touch-controls") === "true");
   const [helpOpen, setHelpOpen] = useState(false);
@@ -70,6 +75,7 @@ export function KartDashboardPage() {
   const [touchSteeringLimit, setTouchSteeringLimit] = useState(() => readStoredLimit("komitake-touch-steering-limit"));
   const [touchThrottleLimit, setTouchThrottleLimit] = useState(() => readStoredLimit("komitake-touch-throttle-limit"));
   const [gamepadSettings, setGamepadSettings] = useState(() => readStoredGamepadSettings(localStorage.getItem("komitake-controller-settings")));
+  const [wheelSettings, setWheelSettings] = useState(() => readStoredWheelSettings(localStorage.getItem("komitake-wheel-settings")));
   const [videoMode, setVideoMode] = useState<"websocket" | "webrtc">(() => {
     return localStorage.getItem("komitake-video-mode") === "websocket" ? "websocket" : "webrtc";
   });
@@ -171,6 +177,11 @@ export function KartDashboardPage() {
     });
   }, [gamepadSettings, persistGamepadSettings]);
 
+  const onWheelSettingsChange = useCallback((settings: WheelSettings) => {
+    setWheelSettings(settings);
+    localStorage.setItem("komitake-wheel-settings", JSON.stringify(settings));
+  }, []);
+
   const onDrive = useCallback((nextSteer: number, nextThrottle: number) => {
     setSteer(nextSteer);
     setThrottle(nextThrottle);
@@ -245,6 +256,7 @@ export function KartDashboardPage() {
           onVideoModeChange={onVideoModeChange}
           onKeyboardControls={() => setKeyboardControlsOpen(true)}
           onGamepadControls={() => setGamepadControlsOpen(true)}
+          onWheelControls={() => setWheelControlsOpen(true)}
           onTouchControls={() => setTouchControlsOpen(true)}
           touchEnabled={touchEnabled}
           onTouchEnabledChange={onTouchEnabledChange}
@@ -319,8 +331,15 @@ export function KartDashboardPage() {
           mode={gamepadSettings.mode}
           curves={gamepadSettings.profiles[gamepadSettings.mode]}
           rightStickSteering={gamepadSettings.rightStickSteering}
+          ignoredGamepadId={isWheelConfigured(wheelSettings) ? wheelSettings.deviceId : null}
           onChange={onDrive}
           onConnectionChange={setGamepadConnected}
+        />
+        <WheelDrive
+          enabled={Boolean(selectedId) && Boolean(telemetry?.drive_armed) && requestedDriveMode !== false}
+          settings={wheelSettings}
+          onChange={onDrive}
+          onConnectionChange={setWheelConnected}
         />
         <KeyboardControlsDialog
           open={keyboardControlsOpen}
@@ -338,6 +357,13 @@ export function KartDashboardPage() {
           onModeChange={onGamepadModeChange}
           onRightStickSteeringChange={onGamepadRightStickSteeringChange}
           onCurveChange={onGamepadCurveChange}
+        />
+        <WheelControlsDialog
+          open={wheelControlsOpen}
+          onOpenChange={setWheelControlsOpen}
+          connected={wheelConnected}
+          settings={wheelSettings}
+          onSettingsChange={onWheelSettingsChange}
         />
         <TouchControlsDialog
           open={touchControlsOpen}
